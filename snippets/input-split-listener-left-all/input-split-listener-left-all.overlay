@@ -50,16 +50,20 @@
         device = <&left_trackball_pmw3610_split>;
         status = "okay";
         input-processors =
-            <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
-            <&zip_temp_layer 1 500>;
+            <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
 
         scroller {
-            layers = <4>;
+            layers = <3 4>;
             input-processors =
                 <&zip_xy_scaler 1 56>,
                 <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT)>,
                 <&zip_xy_to_scroll_mapper>,
                 <&left_pmw3610_scroll_scaler 1 20>;
+        };
+
+        auto_mouse {
+            layers = <0>;
+            input-processors = <&zip_temp_layer 5 800>;
             process-next;
         };
     };
@@ -69,15 +73,19 @@
         device = <&left_trackball_paw3222_split>;
         status = "okay";
         input-processors =
-            <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
-            <&zip_temp_layer 1 500>;
+            <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
 
         scroller {
-            layers = <4>;
+            layers = <3 4>;
             input-processors =
                 <&zip_xy_scaler 1 56>,
                 <&zip_xy_to_scroll_mapper>,
                 <&left_paw3222_scroll_scaler 1 28>;
+        };
+
+        auto_mouse {
+            layers = <0>;
+            input-processors = <&zip_temp_layer 5 800>;
             process-next;
         };
     };
@@ -87,11 +95,10 @@
         device = <&left_trackpad_split>;
         status = "okay";
         input-processors =
-            <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
-            <&zip_temp_layer 1 500>;
+            <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
 
         scroller {
-            layers = <4>;
+            layers = <3 4>;
             input-processors =
                 <&zip_xy_scaler 1 960>,
                 <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>,

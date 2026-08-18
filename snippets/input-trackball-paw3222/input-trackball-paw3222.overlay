@@ -19,10 +19,15 @@
 
 &pointing_listener {
     scroller {
-        layers = <4>;
+        layers = <3 4>;
         input-processors =
             <&zip_xy_to_scroll_mapper>,
             <&scroll_scaler 1 28>;
+        /delete-property/ process-next;
+    };
+    auto_mouse {
+        layers = <0>;
+        input-processors = <&zip_temp_layer 5 800>;
         process-next;
     };
 };
